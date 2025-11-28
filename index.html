@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aura | Weather Interface</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;500;600&display=swap');
+
+        body {
+            font-family: 'Outfit', sans-serif;
+        }
+
+        /* Animated Background */
+        .aura-bg {
+            background: linear-gradient(-45deg, #0f172a, #1e1b4b, #312e81, #4c1d95);
+            background-size: 400% 400%;
+            animation: gradient 15s ease infinite;
+        }
+
+        @keyframes gradient {
+            0% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        /* Glass Effect */
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+        }
+
+        .input-glow:focus-within {
+            box-shadow: 0 0 30px rgba(139, 92, 246, 0.3);
+            border-color: rgba(139, 92, 246, 0.5);
+        }
+    </style>
+</head>
+
+<body
+    class="aura-bg h-screen w-full flex items-center justify-center p-4 text-white overflow-hidden selection:bg-purple-500 selection:text-white">
+
+    <!-- Main Card -->
+    <main
+        class="glass-panel w-full max-w-md rounded-3xl p-8 relative overflow-hidden transition-all duration-500 hover:scale-[1.01]">
+
+        <!-- Decorative subtle background blobs inside the card -->
+        <div
+            class="absolute -top-20 -right-20 w-40 h-40 bg-purple-600 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-pulse">
+        </div>
+        <div class="absolute -bottom-20 -left-20 w-40 h-40 bg-indigo-600 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-pulse"
+            style="animation-delay: 1s;"></div>
+
+        <!-- Header -->
+        <header class="flex justify-between items-center mb-10 relative z-10">
+            <div class="flex items-center gap-2">
+                <i data-lucide="cloud-moon" class="text-purple-300 w-6 h-6"></i>
+                <span
+                    class="text-2xl font-semibold tracking-wide text-transparent bg-clip-text bg-gradient-to-r from-white to-white/70">Aura</span>
+            </div>
+        </header>
+
+        <!-- Search Section -->
+        <section class="relative z-10 mb-8">
+            <div
+                class="input-glow flex items-center bg-white/5 border border-white/10 rounded-2xl px-4 py-3 transition-all duration-300">
+                <i data-lucide="search" class="w-5 h-5 text-white/40 mr-3"></i>
+                <input type="text" placeholder="Search city..."
+                    class="bg-transparent border-none outline-none text-lg w-full placeholder-white/30 text-white font-light"
+                    id="cityInput" autocomplete="off">
+            </div>
+        </section>
+
+        <!-- Weather Display Div -->
+        <!-- Since logic is excluded, this uses hardcoded dummy data to show the layout aesthetics -->
+        <div id="weather-display" class="relative z-10 min-h-[300px] flex flex-col justify-between">
+
+            <!-- Placeholder State (Uncomment to view empty state) -->
+            <!-- 
+            <div class="h-full flex flex-col items-center justify-center text-white/30 gap-4 mt-12">
+                <i data-lucide="wind" class="w-16 h-16 opacity-50"></i>
+                <p class="font-light">Enter a location to discover weather</p>
+            </div> 
+            -->
+
+            <!-- Visual Mockup of populated data -->
+            <div class="animate-fade-in">
+                <!-- Main Temp -->
+                <div class="flex flex-col items-center mb-8">
+                    <span class="text-white/60 text-sm font-light uppercase tracking-widest mb-2">Current Weather</span>
+                    <h2 class="text-3xl font-medium mb-1 text-center" id="result"></h2>
+                    <div class="relative">
+                        <h1
+                            class="text-8xl font-extralight tracking-tighter text-transparent bg-clip-text bg-gradient-to-b from-white to-white/40" id="temp">
+                            </h1>
+                    </div>
+                    <p class="text-purple-200 font-light text-lg mt-2" id="desc"></p>
+                </div>
+
+                <!-- Grid Details -->
+                <div class="grid grid-cols-3 gap-3">
+                    <!-- Detail 1 -->
+                    <div
+                        class="bg-white/5 rounded-2xl p-3 flex flex-col items-center justify-center border border-white/5 hover:bg-white/10 transition-colors">
+                        <i data-lucide="wind" class="w-4 h-4 text-white/50 mb-1"></i>
+                        <span class="text-xs text-white/40">Wind</span>
+                        <span class="text-sm font-medium" id="wind"></span>
+                    </div>
+                    <!-- Detail 2 -->
+                    <div
+                        class="bg-white/5 rounded-2xl p-3 flex flex-col items-center justify-center border border-white/5 hover:bg-white/10 transition-colors">
+                        <i data-lucide="droplets" class="w-4 h-4 text-white/50 mb-1"></i>
+                        <span class="text-xs text-white/40">Humidity</span>
+                        <span class="text-sm font-medium" id="humi"></span>
+                    </div>
+                    <!-- Detail 3 -->
+                    <div
+                        class="bg-white/5 rounded-2xl p-3 flex flex-col items-center justify-center border border-white/5 hover:bg-white/10 transition-colors">
+                        <i data-lucide="eye" class="w-4 h-4 text-white/50 mb-1"></i>
+                        <span class="text-xs text-white/40">Visibility</span>
+                        <span class="text-sm font-medium" id="visi"></span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Footer / Time -->
+        <div class="mt-8 text-center border-t border-white/10 pt-4 relative z-10">
+            <p class="text-xs text-white/30 font-light">Updated just now</p>
+        </div>
+
+    </main>
+
+    <script>
+        // Initialize Icons
+        lucide.createIcons();
+
+        // Just a tiny interaction effect for the input
+        const input = document.querySelector('input');
+        const display = document.getElementById('weather-display');
+
+        input.addEventListener('focus', () => {
+            // Optional: You could dim the display when typing
+            // display.style.opacity = '0.5';
+        });
+
+        input.addEventListener('blur', () => {
+            // display.style.opacity = '1';
+        });
+        const weatherLink = "ec05e3d9fdd44e7083e185151252411";
+            const userInput = document.getElementById('cityInput');
+            input.addEventListener('keydown',function(e){
+            if (e.key==='Enter'){ 
+                const city=userInput.value;
+                if(city===''){
+                alert('please enter a city name');
+                return
+            }
+            fetch(`https://api.weatherapi.com/v1/current.json?key=${weatherLink}&q=${city}`)
+            .then(response=>response.json())
+            .then(data=>{
+                if(data.code==='404'){
+                     document.getElementById('result').innerHTML='City not Found';
+                }else{
+                       document.getElementById('result').innerHTML=`${data.location.name}`;
+                        document.getElementById('temp').innerHTML=`${data.current.temp_c}℃`;
+                          document.getElementById('desc').innerHTML=`${data.current.condition.text}`;
+                            document.getElementById('humi').innerHTML=`${data.current.humidity}%`;
+                              document.getElementById('wind').innerHTML=`${data.current.wind_mph}m/s`;
+                              document.getElementById('visi').innerHTML=`${data.current.vis_miles}m/s`;
+
+                }
+            })
+            .catch(error=>{
+                console.log('Fetch Error:',error);
+                
+                  document.getElementById('result').innerHTML='Please enter a valid city name';
+                    document.getElementById('temp').innerHTML='';
+                          document.getElementById('desc').innerHTML='';
+                            document.getElementById('humi').innerHTML='';
+                              document.getElementById('wind').innerHTML='';
+                              document.getElementById('visi').innerHTML='';
+            })
+        }
+        });
+    </script>
+</body>
+
+</html>
