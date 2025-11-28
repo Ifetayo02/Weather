@@ -155,7 +155,7 @@
 
         <!-- Footer / Time -->
         <div class="mt-8 text-center border-t border-white/10 pt-4 relative z-10">
-            <p class="text-xs text-white/30 font-light" id=update>Updated just now</p>
+            <p class="text-xs text-white/30 font-light" id="update">Updated just now</p>
         </div>
 
     </main>
@@ -197,6 +197,7 @@
                             document.getElementById('humi').innerHTML=`${data.current.humidity}%`;
                               document.getElementById('wind').innerHTML=`${data.current.wind_mph}m/s`;
                               document.getElementById('visi').innerHTML=`${data.current.vis_miles}m/s`;
+                              document.getElementById('update').innerHTML = `Updated at: ${data.current.last_updated}`;
 
                 }
             })
